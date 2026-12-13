@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Livro de Visitas</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: #f7f3ea; color: #262520; line-height: 1.5;
+        }
+        header {
+            background: #1f4d36; color: #fff;
+            text-align: center; padding: 40px 16px 70px;
+        }
+        header h1 { font-size: 2rem; }
+        header p { color: #d6e8dc; }
+        main { max-width: 620px; margin: -40px auto 40px; padding: 0 16px; }
+        .painel {
+            background: #fff; border-radius: 16px; padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+        }
+        label { display: block; font-weight: 600; margin: 12px 0 4px; }
+        input, textarea {
+            width: 100%; padding: 12px; font: inherit;
+            border: 1px solid #cfc8b8; border-radius: 10px; background: #fdfcf9;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        input:focus, textarea:focus {
+            outline: 3px solid #b9dcc6; border-color: #2f7a52;
+        }
+        button {
+            width: 100%; margin-top: 16px; padding: 13px;
+            font: inherit; font-weight: 700; cursor: pointer;
+            background: #2f7a52; color: #fff; border: 0; border-radius: 10px;
+        }
+        button:hover { background: #1f4d36; }
+        .erro { color: #b3261e; font-size: .9rem; margin-top: 4px; }
+        h2 { margin: 32px 0 12px; font-size: 1.25rem; }
+        .cartao {
+            background: #fff; border-left: 5px solid #e0a526;
+            border-radius: 10px; padding: 14px 18px; margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+        .topo { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .topo small { color: #77736a; }
+        .cartao p { margin-top: 6px; overflow-wrap: anywhere; }
+        .vazio { text-align: center; color: #77736a; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📖 Livro de Visitas</h1>
+        <p>Deixa a tua mensagem para a turma</p>
+    </header>
+
+    <main>
+        <form class="painel" th:action="@{/mensagens}" th:object="${mensagem}" method="post">
+            <label for="nome">Nome</label>
+            <input type="text" th:field="*{nome}" placeholder="O teu nome" maxlength="60">
+            <div class="erro" th:errors="*{nome}"></div>
+
+            <label for="texto">Mensagem</label>
+            <textarea th:field="*{texto}" placeholder="Escreve aqui..." maxlength="255"></textarea>
+            <div class="erro" th:errors="*{texto}"></div>
+
+            <button type="submit">Enviar mensagem</button>
+        </form>
+
+        <h2>Mensagens (<span th:text="${mensagens.size()}">0</span>)</h2>
+
+        <p class="vazio" th:if="${mensagens.isEmpty()}">Ainda não há mensagens. Sê o primeiro!</p>
+
+        <div class="cartao" th:each="m : ${mensagens}">
+            <div class="topo">
+                <strong th:text="${m.nome}"></strong>
+                <small th:text="${#temporals.format(m.data, 'dd/MM/yyyy HH:mm')}"></small>
+            </div>
+            <p th:text="${m.texto}"></p>
+        </div>
+    </main>
+</body>
+</html>
